@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7Reels Multi-Server Laboratory (7reels.cc)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local Hls.js Library (Official, Offline-ready) -->
+    <script src="hls.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div id="labViewSevenReels" class="lab-view-panel">
+            <header class="navbar">
+                <div class="brand">
+                    <span class="logo-icon">🎬</span>
+                    <div class="brand-text">
+                        <h1>7Reels Multi-Server Laboratory</h1>
+                        <span class="sub-title">11-Server Speed Benchmark + VidBolt HEVC Guard + Direct MP4 Matrix & Multi-Audio HLS (7reels.cc)</span>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <div class="status-badge" id="sr-browserStatusBadge">
+                        <span class="dot" id="sr-statusDot"></span>
+                        <span id="sr-statusText">CONNECTING...</span>
+                    </div>
+                    <div class="session-badge">
+                        <span id="sr-cookieCount">0</span> Cookies Persisted
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="sr-clearSessionBtn" title="Reset stored cookies">
+                        🗑️ Reset Session
+                    </button>
+                    <button class="btn btn-danger btn-sm" id="sr-topResetDashboardBtn" title="Full System Reset & Ready for New Link">
+                        🔄 Reset Lab
+                    </button>
+                </div>
+            </header>
+
+            <div class="challenge-banner" id="sr-challengeBanner" style="display: none;">
+                <div class="banner-icon">🛡️</div>
+                <div class="banner-content">
+                    <strong>Browser Verification Required!</strong>
+                    <p id="sr-challengeMessage">A security verification screen was encountered. Please complete verification in the visible Chromium window.</p>
+                </div>
+                <div class="banner-pulse">Waiting for resolution...</div>
+            </div>
+
+            <section class="control-panel card">
+                <form id="sr-fetchForm" class="fetch-form">
+                    <div class="input-group">
+                        <span class="input-prefix">7REELS /</span>
+                        <input type="url" id="sr-targetUrl" placeholder="https://7reels.cc/tv/94783/watch?s=1&e=1" required value="https://7reels.cc/tv/94783/watch?s=1&e=1">
+                        <select id="sr-serverSelect" style="background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:0 12px; font-size:0.85rem; font-weight:600; max-width:210px;">
+                            <option value="auto">⚡ Auto Fastest (VidBolt + Backup)</option>
+                            <option value="vidbolt">⚡ VidBolt (Fast Direct/HLS + HEVC Guard)</option>
+                            <option value="adrock">🚀 AdRock / VidRock (HLS Multi)</option>
+                            <option value="videasy">🎞️ VidEasy (4K Multi-Region)</option>
+                            <option value="vidfastvc">💨 VidFast (4K Adaptive)</option>
+                            <option value="vidlink">🎥 VidLink (MP4/HLS)</option>
+                            <option value="vidzee">🌐 Vidzee (Multi-Lang + Subs)</option>
+                            <option value="vidnest">✨ VidNest (1080p)</option>
+                            <option value="vidreal">📡 VidReal / VidSrc (1080p)</option>
+                            <option value="vidcore">🔮 VidCore (1080p)</option>
+                            <option value="vidup">⬆️ VidUp (1080p)</option>
+                            <option value="strigil">🛡️ Strigil (1080p)</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary" id="sr-fetchBtn">
+                            <span id="sr-fetchBtnIcon">🚀</span> Intercept Stream
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="sr-resetDashboardBtn" title="Reset player, clear memory and test a new link">
+                            <span>🔄</span> Reset / New Test
+                        </button>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
+                        <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">🎬 7Reels Test Presets:</span>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/tv/94783/watch?s=1&e=1'">
+                            🧞 Yehh Jadu Hai Jinn Ka! S1E1 (94783 · TV)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/tv/85937/watch?s=1&e=1'">
+                            ⚔️ Demon Slayer S1E1 (85937 · Anime)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/tv/1429/watch?s=1&e=1'">
+                            🗽 Attack on Titan S1E1 (1429 · Anime)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/tv/84773/watch?s=1&e=1'">
+                            💍 Rings of Power S1E1 (84773 · TV)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/movie/693134/watch'">
+                            🏜️ Dune: Part Two (693134 · Movie)
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('sr-targetUrl').value='https://7reels.cc/movie/157336/watch'">
+                            🌌 Interstellar (157336 · Movie)
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(15,23,42,0.75); border: 1px solid rgba(52,211,153,0.28); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size: 0.78rem; font-weight: 700; color: #6ee7b7;">📡 7Reels Live Server Health & Speed:</span>
+                            <div id="sr-serverLatencyChips" style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.75rem; color:#cbd5e1;">
+                                <span>Click Ping Servers to measure live latency...</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-xs" id="sr-pingServersBtn">⚡ Ping Servers</button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="toggle-option">
+                            <input type="checkbox" id="sr-headedCheck">
+                            <span>Headed Browser (Fallback Crawl)</span>
+                        </label>
+                        <label class="toggle-option">
+                            <input type="checkbox" id="sr-autoMediaCheck" checked>
+                            <span>Auto-Trigger Playback & Block Popups</span>
+                        </label>
+                        <label class="toggle-option">
+                            <input type="checkbox" id="sr-probeFallbackCheck" checked>
+                            <span>Auto-Fallback to AdRock/VidEasy/VidFast if VidBolt Empty</span>
+                        </label>
+                        <div class="active-url-display">
+                            <span class="lbl">Active URL:</span>
+                            <span class="val" id="sr-activeUrlDisplay">about:blank</span>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Direct MP4 Multi-Language x Multi-Quality Manager -->
+            <section class="card" id="sr-mp4MatrixCard" style="display: none; border-color: rgba(16,185,129,0.4); background: linear-gradient(180deg, rgba(16,185,129,0.06), rgba(15,23,42,0.9));">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <h3>🌐 Direct MP4 Multi-Language & Quality Manager (7Reels / VidBolt Callisto)</h3>
+                        <span class="badge badge-success" id="sr-mp4MatrixSummary">0 Languages</span>
+                    </div>
+                    <div class="header-actions" style="display:flex; gap:8px; align-items:center;">
+                        <span class="text-hint">Pick Language -> Pick Quality (seamless timestamp-preserved switching!)</span>
+                        <button type="button" class="btn btn-secondary btn-xs" id="sr-copyMp4MatrixBtn">📋 Copy Language Matrix JSON</button>
+                    </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div>
+                        <div style="font-size:12px; color:#94a3b8; font-weight:600; margin-bottom:6px;">1️⃣ CHOOSE AUDIO LANGUAGE (Direct MP4 Files):</div>
+                        <div id="sr-mp4LangPills" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px; color:#94a3b8; font-weight:600; margin-bottom:6px;">2️⃣ CHOOSE VIDEO QUALITY FOR SELECTED LANGUAGE (<span id="sr-mp4SelectedLangLabel">-</span>):</div>
+                        <div id="sr-mp4QualityChips" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Captured Resources Spotlight Card -->
+            <section class="media-spotlight card" id="sr-mediaSpotlightCard">
+                <div class="card-header">
+                    <div class="flex items-center gap-2">
+                        <h3>🎬 Captured Video & Audio Resources (7Reels)</h3>
+                        <span class="badge badge-success" id="sr-mediaStreamCount">0 Found</span>
+                    </div>
+                    <div class="header-actions">
+                        <span class="text-hint">Multi-Audio HLS & H.264 MP4 are prioritized above HEVC H.265</span>
+                    </div>
+                </div>
+                <div class="media-list" id="sr-mediaList">
+                    <div class="empty-state">No streaming media captured yet. Run a fetch operation above.</div>
+                </div>
+            </section>
+
+            <!-- 7Reels Hybrid Playback Lab -->
+            <section class="playback-lab card" id="sr-playbackLabSection">
+                <div class="card-header lab-header">
+                    <div class="lab-title">
+                        <span class="lab-icon">🎬</span>
+                        <div>
+                            <h2>7REELS MULTI-SERVER PLAYBACK LAB</h2>
+                            <span class="sub-title">VidBolt HEVC-Guarded Direct MP4/HLS + AdRock + VidEasy 4K + VidFast 4K + VidLink</span>
+                        </div>
+                    </div>
+                    <div class="lab-actions">
+                        <label class="proxy-toggle">
+                            <input type="checkbox" id="sr-useProxyToggle" checked>
+                            <span>Use Streaming Proxy (Injects Embed Referer, CORS & HTTP 206 Byte-Range)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="lab-input-bar">
+                    <input type="text" id="sr-labStreamUrl" placeholder="Paste or select an authorized stream URL (M3U8 master or MP4)..." class="lab-url-input">
+                    <button class="btn btn-success" id="sr-loadLabStreamBtn">▶ Load & Play Stream</button>
+                    <button class="btn btn-primary" id="sr-copyActiveStreamBtn" title="Copy active stream URL">📋 Copy Active Link</button>
+                    <button class="btn btn-secondary" id="sr-analyzeManifestBtn">🔍 Analyze Manifest</button>
+                </div>
+
+                <div class="lab-grid">
+                    <div class="player-container">
+                        <div class="video-wrapper">
+                            <video id="sr-labVideo" playsinline preload="auto" controls crossorigin="anonymous"></video>
+                            <audio id="sr-labAudio" preload="auto" style="display: none;"></audio>
+                            <div class="player-overlay" id="sr-playerOverlay">
+                                <div class="spinner" id="sr-playerSpinner" style="display: none;"></div>
+                                <div class="overlay-msg" id="sr-overlayMsg">Ready to load stream</div>
+                            </div>
+                        </div>
+
+                        <div class="selectors-bar">
+                            <div class="selector-group">
+                                <label for="sr-qualitySelect">🎞️ Video Quality:</label>
+                                <select id="sr-qualitySelect" disabled><option value="-1">Auto (ABR)</option></select>
+                            </div>
+                            <div class="selector-group">
+                                <label for="sr-audioSelect">🔊 Audio Track:</label>
+                                <select id="sr-audioSelect" disabled><option value="-1">Default (Auto)</option></select>
+                            </div>
+                            <div class="selector-group">
+                                <label for="sr-subtitleSelect">💬 Subtitles:</label>
+                                <select id="sr-subtitleSelect" disabled><option value="-1">Disabled</option></select>
+                            </div>
+                        </div>
+
+                        <div class="selector-box-container">
+                            <div class="selector-box-card">
+                                <div class="selector-box-header">
+                                    <span class="selector-box-title">🎞️ Video Quality (Choose 1)</span>
+                                    <span class="proto-badge badge-blue" id="sr-protoQualityBadge">Auto (ABR Mode)</span>
+                                </div>
+                                <div class="selector-list" id="sr-protoQualityList">
+                                    <span class="proto-hint">Available qualities will appear when stream loads...</span>
+                                </div>
+                                <div class="proto-link-row" id="sr-protoQualityLinkRow" style="display: none;">
+                                    <span class="proto-link-label">Quality Link:</span>
+                                    <input type="text" readonly id="sr-protoQualityLinkInput" class="proto-link-input">
+                                    <button class="btn btn-secondary btn-xs" id="sr-copyQualityLinkBtn">📋 Copy</button>
+                                </div>
+                            </div>
+
+                            <div class="selector-box-card">
+                                <div class="selector-box-header">
+                                    <span class="selector-box-title">🔊 Audio Language (Choose 1)</span>
+                                    <span class="proto-badge badge-purple" id="sr-protoAudioBadge">Default Audio</span>
+                                </div>
+                                <div class="selector-list" id="sr-protoAudioList">
+                                    <span class="proto-hint">Available audio tracks will appear when stream loads...</span>
+                                </div>
+                                <div class="proto-link-row" id="sr-protoAudioLinkRow" style="display: none;">
+                                    <span class="proto-link-label">Audio Link:</span>
+                                    <input type="text" readonly id="sr-protoAudioLinkInput" class="proto-link-input">
+                                    <button class="btn btn-secondary btn-xs" id="sr-copyAudioLinkBtn">📋 Copy</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="proto-sync-bar">
+                            <div class="sync-status-group">
+                                <span class="sync-icon">🎯</span>
+                                <span class="sync-label">Audio/Video Sync:</span>
+                                <span class="sync-status in-sync" id="sr-protoSyncStatus">Locked & Synced</span>
+                                <span class="text-xs text-muted" id="sr-protoDriftMs">(0 ms drift)</span>
+                            </div>
+                            <div class="sync-time" id="sr-protoTimeReadout">00:00.000 / 00:00.000</div>
+                        </div>
+                    </div>
+
+                    <div class="diagnostics-panel">
+                        <h4>📊 Playback Diagnostics (10 Indicators)</h4>
+                        <div class="diag-indicators-grid">
+                            <div class="diag-item" id="sr-diagPlaylistDetected"><span class="diag-dot"></span><span class="diag-name">1. Playlist Detected</span><span class="diag-val">No</span></div>
+                            <div class="diag-item" id="sr-diagPlaylistLoaded"><span class="diag-dot"></span><span class="diag-name">2. Playlist Loaded</span><span class="diag-val">No</span></div>
+                            <div class="diag-item" id="sr-diagManifestParsed"><span class="diag-dot"></span><span class="diag-name">3. Manifest Parsed</span><span class="diag-val">No</span></div>
+                            <div class="diag-item" id="sr-diagVideoVariants"><span class="diag-dot"></span><span class="diag-name">4. Video Variants</span><span class="diag-val">0</span></div>
+                            <div class="diag-item" id="sr-diagAudioTracks"><span class="diag-dot"></span><span class="diag-name">5. Audio Tracks</span><span class="diag-val">0</span></div>
+                            <div class="diag-item" id="sr-diagVideoFrags"><span class="diag-dot"></span><span class="diag-name">6. Video Fragments</span><span class="diag-val">0 loaded</span></div>
+                            <div class="diag-item" id="sr-diagAudioFrags"><span class="diag-dot"></span><span class="diag-name">7. Audio Fragments</span><span class="diag-val">0 loaded</span></div>
+                            <div class="diag-item" id="sr-diagVideoDecoding"><span class="diag-dot"></span><span class="diag-name">8. Hardware Decoding</span><span class="diag-val">Waiting...</span></div>
+                            <div class="diag-item" id="sr-diagAudioOutput"><span class="diag-dot"></span><span class="diag-name">9. Audio Playback Active</span><span class="diag-val">Inactive</span></div>
+                            <div class="diag-item" id="sr-diagOverallStatus"><span class="diag-dot"></span><span class="diag-name">10. Overall Status</span><span class="diag-val font-bold">IDLE</span></div>
+                        </div>
+
+                        <div class="audio-meter-box">
+                            <div class="meter-label">
+                                <span>Audio Signal Level (Web Audio API Real-time):</span>
+                                <span id="sr-audioLevelDb" class="font-mono">Mute / No Audio</span>
+                            </div>
+                            <div class="meter-bar-container">
+                                <div class="meter-bar-fill" id="sr-meterFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analyzer-box" id="sr-analyzerBox" style="display: none;">
+                    <div class="analyzer-header">
+                        <h4>📑 Master Playlist Structural Breakdown</h4>
+                        <span class="arch-badge" id="sr-archBadge">ANALYZING...</span>
+                    </div>
+                    <p class="arch-desc" id="sr-archDesc">Inspecting playlist tags...</p>
+                    <div class="manifest-section">
+                        <h5>Video Variants (#EXT-X-STREAM-INF)</h5>
+                        <div class="table-wrapper">
+                            <table class="diag-table" id="sr-variantsTable">
+                                <thead><tr><th>Resolution</th><th>Bandwidth</th><th>Avg Bandwidth</th><th>Frame Rate</th><th>Codecs</th><th>Stream URI</th></tr></thead>
+                                <tbody id="sr-variantsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="manifest-section">
+                        <h5>Audio Renditions (#EXT-X-MEDIA TYPE=AUDIO)</h5>
+                        <div class="table-wrapper">
+                            <table class="diag-table" id="sr-audioTable">
+                                <thead><tr><th>Group ID</th><th>Track Name</th><th>Language</th><th>Default</th><th>AutoSelect</th><th>Channels</th><th>Audio URI</th></tr></thead>
+                                <tbody id="sr-audioTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diag-403-box" id="sr-http403Box" style="display: none;">
+                    <div class="diag-403-header">
+                        <h4>⚠️ HTTP 403 / STREAM BLOCKED DIAGNOSTICS</h4>
+                        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('sr-http403Box').style.display='none'">Close</button>
+                    </div>
+                    <div id="sr-http403Content" class="diag-403-content"></div>
+                </div>
+
+                <div class="troubleshoot-panel">
+                    <div class="troubleshoot-header">
+                        <h4>❓ HOW 7REELS MULTI-SERVER STREAMING & SPEED RANKING WORK</h4>
+                        <span class="text-xs text-muted">Reverse-Engineered Backend Map</span>
+                    </div>
+                    <div class="accordion-list">
+                        <details class="acc-item" id="sr-accArch">
+                            <summary><strong>Fastest Servers & Behind-the-Scenes Architecture</strong> <span class="tag tag-warn">Benchmark</span></summary>
+                            <div class="acc-body">
+                                <p><strong>1. VidBolt (`vidbolt.xyz` / `vidbolt.st`):</strong> Fastest overall (~0.5–1.3s direct API) & unlocks regional Hindi TV like <code>94783</code> plus multi-language anime/movies via Orion/Dracula HLS & Callisto MP4 (`hakunaymatata.com`). Note: native <code>7reels.cc</code> VidBolt iframe accidentally picks H.265 HEVC on titles like Demon Slayer & Rings of Power — our lab enforces <code>hevc=0</code> + H.264 priority!</p>
+                                <p><strong>2. AdRock (`vidrock.net`):</strong> Fastest `/api/server-status` ping (~70–306ms) & ~3.2s playback via <code>img1.hscow.com</code> / <code>vercetti.org</code> HLS.</p>
+                                <p><strong>3. VidEasy (`vidy.st`) & VidFast (`vidfast.vc`):</strong> 4K fMP4 HLS (<code>goldenkite.top</code> / <code>darkisland.top</code> / <code>limesail.top</code>).</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <main class="grid-layout">
+                <div class="col-traffic card">
+                    <div class="card-header">
+                        <h3>🌐 Network Traffic Interceptor</h3>
+                        <div class="filter-pills" id="sr-trafficFilterPills">
+                            <button class="pill active" data-filter="all">All (<span id="sr-countAll">0</span>)</button>
+                            <button class="pill" data-filter="media">Media (<span id="sr-countMedia">0</span>)</button>
+                            <button class="pill" data-filter="blob">Blob (<span id="sr-countBlob">0</span>)</button>
+                            <button class="pill" data-filter="xhr">XHR/API (<span id="sr-countXhr">0</span>)</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="traffic-table" id="sr-trafficTable">
+                            <thead><tr><th>Method</th><th>Category</th><th>Status</th><th>URL</th></tr></thead>
+                            <tbody id="sr-trafficTableBody"><tr class="empty-row"><td colspan="4">No requests intercepted yet. Start a fetch above.</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-preview card">
+                    <div class="card-header">
+                        <h3>🖥️ System Logs & Engine Events</h3>
+                        <button class="btn btn-secondary btn-sm" id="sr-clearLogsBtn">Clear Logs</button>
+                    </div>
+                    <div class="console-box" id="sr-consoleBox">
+                        <div class="log-line">[SYSTEM] 7Reels Multi-Server Benchmark & HEVC-Safe Lab initialized.</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="dualTrackSync.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
